@@ -7,6 +7,7 @@
 #include "WindForceGenerator.h"
 #include "TwisterGenerator.h"
 #include "ExplosionGenerator.h"
+#include "AnchoredSpringFG.h"
 
 // Clase base para las distintas escenas de la aplicación.
 // Provee la interfaz mínima que debe implementar cualquier escena:
@@ -59,4 +60,8 @@ protected:
     WindForceGenerator* wind_force = nullptr;
     TwisterGenerator* twister = nullptr;
     ExplosionGenerator* explosion = nullptr;
+    SpringForceGenerator* spring = nullptr;
+    SpringForceGenerator* spring2 = nullptr;
+    AnchoredSpringFG* anch_spring = nullptr;
+
 };

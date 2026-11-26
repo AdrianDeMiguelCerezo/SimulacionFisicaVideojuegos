@@ -30,9 +30,38 @@ public:
         part_syst_1 = new ParticleSystem();
         part_syst_2 = new ParticleSystem();
 
+        Particle* ball = new Particle(part_syst_1, Vector3D(-10, 10, 0), Vector3D(0, 0, 0), 60, 0.8);
+        Particle* cube = new Particle(part_syst_1, Vector3D(10, 10, 0), Vector3D(0, 0, 0), 60, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f), Vector4(1.0f, 0.0f, 0.0f, 1.0f));
+
+        
+        spring = new SpringForceGenerator(1, 10, cube);
+        spring2 = new SpringForceGenerator(1, 10, ball);
+        ball->addForceGenerator(spring);
+        cube->addForceGenerator(spring2);
         
 
+        part_syst_1->addParticle(ball);
+        part_syst_1->addParticle(cube);
+
+        Particle* ball_anch = new Particle(part_syst_2, Vector3D(10, 0, 0), Vector3D(0, 0, 0), 60, 0.8);
+        anch_spring = new AnchoredSpringFG(1, 10, Vector3D(10, 20, 0));
         grav_force = new GravityForceGenerator(Vector3(0, -10, 0));
+        wind_force = new WindForceGenerator(Vector3D(20, 100, -20), Vector3D(-20, -100, 0), Vector3D(0, 0, 100), Vector3D(400, 0, 0), 0.8);
+        wind_force->setActive(false);
+        
+        ball_anch->addForceGenerator(anch_spring);
+        ball_anch->addForceGenerator(grav_force);
+        ball_anch->addForceGenerator(wind_force);
+        
+
+        part_syst_2->addParticle(ball_anch);
+
+        
+        //part_syst_1->addForceGenerator(grav_force);
+
+        
+        //Para el proyecto intermedio
+        /*grav_force = new GravityForceGenerator(Vector3(0, -10, 0));
         wind_force = new WindForceGenerator(Vector3D(20, 100, -20), Vector3D(-20, -100, 0), Vector3D(0, 0, 100), Vector3D(0, 50, 50), 0.8);
         twister = new TwisterGenerator(Vector3D(0, 0, 0), 10000,0.5);
         explosion = new ExplosionGenerator(100.0f, Vector3D(0, 0, 0), 20000.0f, 0.2);
@@ -49,7 +78,7 @@ public:
 
         ParticleGenerator* part_gen_2 = new ParticleGenerator(part_syst_2, Vector3D(-10, -10, -10), Vector3D(10, 10, -10),
             5, 2, 0.8, 2, 3, ParticleGenerator::WATER_BLUE);
-        part_syst_2->addParticleGenerator(part_gen_2);
+        part_syst_2->addParticleGenerator(part_gen_2);*/
     }
 
     void update(double dt) override {
@@ -66,7 +95,10 @@ public:
         part_syst_1->integrateSystem(dt);
         part_syst_2->integrateSystem(dt);
 
-        explosion->addTime(dt);
+        if (explosion) {
+            explosion->addTime(dt);
+        }
+        
     }
 
     void keyPress(unsigned char key, const physx::PxTransform& camera) override {
@@ -87,12 +119,16 @@ public:
                 physx::PxBoxGeometry(2.0f,2.0f,2.0f), Vector4(1, 1, 1, 1)));
         }
 
-        //if (key == 'b') {
-        //    projectiles->changeMasses(-1.0f);
-        //}
-        //if (key == 'B') {
-        //    projectiles->changeMasses(1.0f);
-        //}
+        if (key == 'b') {
+            spring->setK(100);
+            spring2->setK(100);
+            anch_spring->setK(300);
+        }
+        if (key == 'B') {
+            spring->setK(1);
+            spring2->setK(1);
+            anch_spring->setK(1);
+        }
 
         //Cambiar estado de activo de la gravedad
         if (key == 'g' || key == 'G') {
