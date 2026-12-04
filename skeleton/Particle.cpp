@@ -71,7 +71,7 @@ void Particle::integrate_force(double t)
 	//	std::cout << _force.x << " " << _force.y << " " << _force.z << std::endl;
 	//}
 
-	acel = _force * (1/mass_s);
+	acel = _force / Vector3D(mass_s,mass_s,mass_s);
 
 	vel = vel + (acel * t);
 	pose.p = pose.p + (vel * t);

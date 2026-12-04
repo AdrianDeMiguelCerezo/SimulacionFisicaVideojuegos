@@ -8,6 +8,7 @@
 #include "TwisterGenerator.h"
 #include "ExplosionGenerator.h"
 #include "AnchoredSpringFG.h"
+#include "BuoyancyForceGenerator.h"
 
 // Clase base para las distintas escenas de la aplicación.
 // Provee la interfaz mínima que debe implementar cualquier escena:
@@ -63,5 +64,6 @@ protected:
     SpringForceGenerator* spring = nullptr;
     SpringForceGenerator* spring2 = nullptr;
     AnchoredSpringFG* anch_spring = nullptr;
+    BuoyancyForceGenerator* buo = nullptr;
 
 };

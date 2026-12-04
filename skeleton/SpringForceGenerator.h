@@ -3,7 +3,7 @@
 class SpringForceGenerator:public ForceGenerator
 {
 public:
-	SpringForceGenerator(double k, double resting_length, Particle* other);
+	SpringForceGenerator(double k, double resting_length, double b, Particle* other);
 
 	void updateForce(Particle* particle,double time) override;
 
@@ -13,6 +13,7 @@ public:
 protected:
 	double _k;
 	double _resting_length;
+	double _b;
 	Particle* other;
 };
 

@@ -2,7 +2,8 @@
 #include "Vector3D.h"
 #include "Particle.h"
 
-SpringForceGenerator::SpringForceGenerator(double k, double resting_length, Particle* other):_k(k),_resting_length(resting_length),other(other)
+SpringForceGenerator::SpringForceGenerator(double k, double resting_length, double b, Particle* other):
+	_k(k),_resting_length(resting_length),other(other),_b(b)
 {
 
 }
@@ -18,6 +19,12 @@ void SpringForceGenerator::updateForce(Particle* particle, double time)
 	//std::cout << length << " " << delta_x << " " << _k << '\n';
 
 	force = relative_pos_vector * delta_x * _k;
+
+	
+
+	particle->addForce(force);
+
+	force = particle->getVel() * -_b;
 
 	particle->addForce(force);
 

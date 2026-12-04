@@ -34,8 +34,8 @@ public:
         Particle* cube = new Particle(part_syst_1, Vector3D(10, 10, 0), Vector3D(0, 0, 0), 60, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f), Vector4(1.0f, 0.0f, 0.0f, 1.0f));
 
         
-        spring = new SpringForceGenerator(1, 10, cube);
-        spring2 = new SpringForceGenerator(1, 10, ball);
+        spring = new SpringForceGenerator(1, 10,1.5, cube);
+        spring2 = new SpringForceGenerator(1, 10,1.5, ball);
         ball->addForceGenerator(spring);
         cube->addForceGenerator(spring2);
         
@@ -44,7 +44,7 @@ public:
         part_syst_1->addParticle(cube);
 
         Particle* ball_anch = new Particle(part_syst_2, Vector3D(10, 0, 0), Vector3D(0, 0, 0), 60, 0.8);
-        anch_spring = new AnchoredSpringFG(1, 10, Vector3D(10, 20, 0));
+        anch_spring = new AnchoredSpringFG(1, 10,1.5, Vector3D(10, 20, 0));
         grav_force = new GravityForceGenerator(Vector3(0, -10, 0));
         wind_force = new WindForceGenerator(Vector3D(20, 100, -20), Vector3D(-20, -100, 0), Vector3D(0, 0, 100), Vector3D(400, 0, 0), 0.8);
         wind_force->setActive(false);
@@ -55,6 +55,17 @@ public:
         
 
         part_syst_2->addParticle(ball_anch);
+
+        Particle* box_buo = new Particle(part_syst_2, Vector3D(0, 0, 0), Vector3D(0, 0, 0), 2000, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f),Vector4(0.0f,1.0f,0.0f,1.0f));
+
+        buo = new BuoyancyForceGenerator(2.0f, 2.0f, 1000, 0.0f);
+
+        
+        box_buo->addForceGenerator(buo);
+        box_buo->addForceGenerator(grav_force);
+        
+
+        part_syst_2->addParticle(box_buo);
 
         
         //part_syst_1->addForceGenerator(grav_force);

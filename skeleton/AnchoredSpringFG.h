@@ -4,7 +4,7 @@ class Vector3D;
 class AnchoredSpringFG:public SpringForceGenerator
 {
 public:
-	AnchoredSpringFG(double k, double resting, const Vector3D& anchor_pos);
+	AnchoredSpringFG(double k, double resting,double b, const Vector3D& anchor_pos);
 
 	~AnchoredSpringFG();
 };
