@@ -1,6 +1,6 @@
 #pragma once
 #include "ForceGenerator.h"
-#include "RenderUtils.hpp"
+class RenderItem;
 class BuoyancyForceGenerator:public ForceGenerator
 {
 public:
@@ -17,7 +17,8 @@ protected:
 	float _gravity = 9.8;
 
 	float waterHeight;
-	RenderItem* liquid_plane;
+
+	Particle* liquid_plane = nullptr;
 
 };
 

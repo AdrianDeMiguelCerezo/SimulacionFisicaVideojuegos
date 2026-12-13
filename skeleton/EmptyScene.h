@@ -11,8 +11,8 @@ public:
 
     void init() override {
         // Ejemplo: Creación de una esfera usando las utilidades de render existentes
-        physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(2.0f));
-        m_transform = physx::PxTransform(physx::PxVec3(0.0f, 10.0f, 0.0f));
+        //physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(2.0f));
+        //m_transform = physx::PxTransform(physx::PxVec3(0.0f, 10.0f, 0.0f));
 
         // Se registra el RenderItem exactamente como en la plantilla original
         //m_renderItem = new RenderItem(shape, &m_transform, Vector4(1.0f, 0.0f, 0.0f, 1.0f));
@@ -56,10 +56,10 @@ public:
 
         part_syst_2->addParticle(ball_anch);
 
-        Particle* box_buo = new Particle(part_syst_2, Vector3D(0, 0, 0), Vector3D(0, 0, 0), 2000, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f),Vector4(0.0f,1.0f,0.0f,1.0f));
+        Particle* box_buo = new Particle(part_syst_2, Vector3D(0, -10, 0), Vector3D(0, 0, 0), 1200.0f, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f),Vector4(0.0f,1.0f,0.0f,1.0f));
 
-        buo = new BuoyancyForceGenerator(2.0f, 2.0f, 1000, 0.0f);
-
+        buo = new BuoyancyForceGenerator(2.0f, 2.0f, 1000.0f, 0.0f);
+        
         
         box_buo->addForceGenerator(buo);
         box_buo->addForceGenerator(grav_force);

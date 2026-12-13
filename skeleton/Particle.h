@@ -74,5 +74,7 @@ public:
 	Vector3D getPos();
 
 	Vector3D getVel();
+
+	float getMass() { return mass_s; }
 };
 
