@@ -7,8 +7,9 @@ Particle::Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,fl
 	
 	renderItem = new RenderItem(CreateShape(geo), &pose, mat);
 	if (is_projectile) {
-		changeMass(0);
+		
 		vel = Vector3D(vel_r.x / vel_s, vel_r.y / vel_s, vel_r.z / vel_s);
+		changeMass(0);
 	}
 	else {
 		mass_s = mass_r;
@@ -23,6 +24,12 @@ Particle::~Particle() {
 	}
 }
 
+void Particle::euler_semi(double t) {
+	previous_pose.p = pose.p;
+	vel = vel + (acel * t);
+	pose.p = pose.p + (vel * t);
+}
+
 void Particle::integrate(double t) {
 	vel = vel * pow(damping, t);
 
@@ -34,9 +41,7 @@ void Particle::integrate(double t) {
 	
 	if (!init) {
 		//Euler Semi-implicito
-		vel = vel + (acel * t);
-		pose.p = pose.p + (vel * t);
-		previous_pose.p = pose.p;
+		euler_semi(t);
 		init = true;
 	}
 	else {
@@ -52,9 +57,8 @@ void Particle::integrate(double t) {
 
 void Particle::integrate_semi(double t) {
 	acel.y = gravity_s;
-	//Euler Semi-implicito
-	vel = vel + (acel * t);
-	pose.p = pose.p + (vel * t);
+	vel = vel * pow(damping, t);
+	euler_semi(t);
 	time += t;
 }
 
@@ -70,11 +74,17 @@ void Particle::integrate_force(double t)
 	//	_force = getSimForce();
 	//	std::cout << _force.x << " " << _force.y << " " << _force.z << std::endl;
 	//}
+	vel = vel * pow(damping, t);
 
-	acel = _force / Vector3D(mass_s,mass_s,mass_s);
+	if (mass_s <= 0) {
+		acel = Vector3D(0, 0, 0);
+	}
+	else {
+		acel = _force / Vector3D(mass_s, mass_s, mass_s);
+	}
+	
 
-	vel = vel + (acel * t);
-	pose.p = pose.p + (vel * t);
+	euler_semi(t);
 	time += t;
 
 	_force = Vector3(0, 0, 0);
@@ -82,14 +92,18 @@ void Particle::integrate_force(double t)
 
 void Particle::changeMass(float value) {
 	mass_r += value;
-	mass_s = mass_r * pow(vel_r.x / vel.x, 2);
+	float vel_value = vel.dot(vel);
+	float vel_value_real = vel_r.dot(vel_r);
+	mass_s = mass_r * pow(vel_value_real / vel_value, 2);
 	if (mass_s < 0.1)mass_s = 0.1;
 	std::cout << mass_s << std::endl;
 }
 
 void Particle::changeGravity(float value) {
 	gravity_r += value;
-	gravity_s = (vel.x / vel_r.x) * gravity_r;
+	float vel_value = vel.dot(vel);
+	float vel_value_real = vel_r.dot(vel_r);
+	gravity_s = pow((vel_value / vel_value_real),2) * gravity_r;
 }
 
 

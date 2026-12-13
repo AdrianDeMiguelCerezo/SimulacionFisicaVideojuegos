@@ -46,7 +46,7 @@ public:
         Particle* ball_anch = new Particle(part_syst_2, Vector3D(10, 0, 0), Vector3D(0, 0, 0), 60, 0.8);
         anch_spring = new AnchoredSpringFG(1, 10,1.5, Vector3D(10, 20, 0));
         grav_force = new GravityForceGenerator(Vector3(0, -10, 0));
-        wind_force = new WindForceGenerator(Vector3D(20, 100, -20), Vector3D(-20, -100, 0), Vector3D(0, 0, 100), Vector3D(400, 0, 0), 0.8);
+        wind_force = new WindForceGenerator(Vector3D(20, 100, -20), Vector3D(-20, -100, 0), Vector3D(0, 0, 100), Vector3D(400, 0, 0), 0.8,0.01);
         wind_force->setActive(false);
         
         ball_anch->addForceGenerator(anch_spring);
@@ -56,7 +56,7 @@ public:
 
         part_syst_2->addParticle(ball_anch);
 
-        Particle* box_buo = new Particle(part_syst_2, Vector3D(0, -10, 0), Vector3D(0, 0, 0), 1200.0f, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f),Vector4(0.0f,1.0f,0.0f,1.0f));
+       /* Particle* box_buo = new Particle(part_syst_2, Vector3D(0, -10, 0), Vector3D(0, 0, 0), 1200.0f, 0.8, false, physx::PxBoxGeometry(2.0f, 2.0f, 2.0f),Vector4(0.0f,1.0f,0.0f,1.0f));
 
         buo = new BuoyancyForceGenerator(2.0f, 2.0f, 1000.0f, 0.0f);
         
@@ -65,16 +65,14 @@ public:
         box_buo->addForceGenerator(grav_force);
         
 
-        part_syst_2->addParticle(box_buo);
+        part_syst_2->addParticle(box_buo);*/
 
         
         //part_syst_1->addForceGenerator(grav_force);
 
         
         //Para el proyecto intermedio
-        /*grav_force = new GravityForceGenerator(Vector3(0, -10, 0));
-        wind_force = new WindForceGenerator(Vector3D(20, 100, -20), Vector3D(-20, -100, 0), Vector3D(0, 0, 100), Vector3D(0, 50, 50), 0.8);
-        twister = new TwisterGenerator(Vector3D(0, 0, 0), 10000,0.5);
+        twister = new TwisterGenerator(Vector3D(0, 0, 0), 10,0.5,0.01);
         explosion = new ExplosionGenerator(100.0f, Vector3D(0, 0, 0), 20000.0f, 0.2);
 
         projectiles->addForceGenerator(grav_force);
@@ -89,7 +87,7 @@ public:
 
         ParticleGenerator* part_gen_2 = new ParticleGenerator(part_syst_2, Vector3D(-10, -10, -10), Vector3D(10, 10, -10),
             5, 2, 0.8, 2, 3, ParticleGenerator::WATER_BLUE);
-        part_syst_2->addParticleGenerator(part_gen_2);*/
+        part_syst_2->addParticleGenerator(part_gen_2);
     }
 
     void update(double dt) override {

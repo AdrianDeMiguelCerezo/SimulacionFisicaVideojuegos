@@ -31,16 +31,19 @@ void ParticleSystem::integrateSystem(double t)
 	for (Particle* p : particles) {
 		p->integrate_force(t);
 	}
-	for (auto it = projectiles.begin(); it != projectiles.end(); ++it) {
+	auto it = projectiles.begin();
+	while(it != projectiles.end()) {
 		Particle* p = *it;
 		p->integrate_force(t);
 
 		if (p->isDead()) {
 			it = projectiles.erase(it);
 			delete p;
+			if (it == projectiles.end())break;
 		}
-		if (it == projectiles.end())break;
-
+		else {
+			++it;
+		}
 	}
 	for (ParticleGenerator* pg : particleGenerators) {
 		pg->integrate_gen(t);

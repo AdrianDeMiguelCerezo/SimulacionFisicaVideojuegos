@@ -28,13 +28,13 @@ private:
 	std::random_device rd;
 	std::mt19937 gen;
 
-	std::uniform_int_distribution<> distr_x_pos;
-	std::uniform_int_distribution<> distr_y_pos;
-	std::uniform_int_distribution<> distr_z_pos;
+	std::uniform_real_distribution<> distr_x_pos;
+	std::uniform_real_distribution<> distr_y_pos;
+	std::uniform_real_distribution<> distr_z_pos;
 
-	std::uniform_int_distribution<> distr_x;
-	std::uniform_int_distribution<> distr_y;
-	std::uniform_int_distribution<> distr_z;
+	std::uniform_real_distribution<> distr_x;
+	std::uniform_real_distribution<> distr_y;
+	std::uniform_real_distribution<> distr_z;
 
 	std::normal_distribution<float> distr_n;
 

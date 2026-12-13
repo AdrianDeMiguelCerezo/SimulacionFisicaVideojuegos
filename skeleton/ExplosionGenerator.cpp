@@ -6,7 +6,7 @@ void ExplosionGenerator::updateForce(Particle* particle, double time) {
 		Vector3D pos = particle->getPos();
 		float r = sqrt(pow((pos.x - center.x), 2) + pow((pos.y - center.y), 2) + pow((pos.z - center.z), 2));
 		if (r < radius) {
-			Vector3D force = (pos - center) * (intensity / pow(r, 2)) * (exp(-time / time_const));
+			Vector3D force = (pos - center) * (intensity / pow(r, 2)) * (exp(-curr_time / time_const));
 			particle->addForce(force);
 		}
 		

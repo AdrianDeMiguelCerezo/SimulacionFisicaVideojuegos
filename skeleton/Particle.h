@@ -48,6 +48,8 @@ public:
 	Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,float damping, bool is_proj=false,const physx::PxGeometry& geo = physx::PxSphereGeometry(2.0f),Vector4 mat=Vector4(0.0f,0.0f,0.0f,1.0f));
 	~Particle();
 
+	void euler_semi(double t);
+
 	void integrate(double t);
 
 	void integrate_semi(double t);

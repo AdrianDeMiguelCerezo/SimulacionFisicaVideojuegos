@@ -6,9 +6,9 @@ ParticleGenerator::ParticleGenerator(ParticleSystem* ps,Vector3D pos, Vector3D o
 	ps(ps),vel_r_min(vel_r_min),vel_r_max(vel_r_max),damping(damping),mass(mass),spawn_frequency(freq),gt(gt){ 
 
 	gen = std::mt19937(rd());
-	distr_x = std::uniform_int_distribution<>(vel_r_min.x, vel_r_max.x);
-	distr_y = std::uniform_int_distribution<>(vel_r_min.y, vel_r_max.y);
-	distr_z = std::uniform_int_distribution<>(vel_r_min.z, vel_r_max.z);
+	distr_x = std::uniform_real_distribution<>(vel_r_min.x, vel_r_max.x);
+	distr_y = std::uniform_real_distribution<>(vel_r_min.y, vel_r_max.y);
+	distr_z = std::uniform_real_distribution<>(vel_r_min.z, vel_r_max.z);
 
 	setVariables(pos, other_pos, pc);
 }
@@ -29,9 +29,9 @@ ParticleGenerator::~ParticleGenerator() {
 
 void ParticleGenerator::setVariables(Vector3D pos, Vector3D other_pos, PARTICLE_COLOR pc)
 {
-	distr_x_pos = std::uniform_int_distribution<>(pos.x, other_pos.x);
-	distr_y_pos = std::uniform_int_distribution<>(pos.y, other_pos.y);
-	distr_z_pos = std::uniform_int_distribution<>(pos.z, other_pos.z);
+	distr_x_pos = std::uniform_real_distribution<>(pos.x, other_pos.x);
+	distr_y_pos = std::uniform_real_distribution<>(pos.y, other_pos.y);
+	distr_z_pos = std::uniform_real_distribution<>(pos.z, other_pos.z);
 
 	switch (pc) {
 	case PARTICLE_COLOR::BLACK:
@@ -66,16 +66,19 @@ void ParticleGenerator::integrate_gen(double t) {
 			ps->addForcesToParticle(p);
 		}
 
-
-		for (auto it = particles.begin(); it != particles.end(); ++it) {
+		auto it = particles.begin();
+		while (it != particles.end()) {
 			Particle* p = *it;
 			p->integrate_force(t);
 
 			if (p->isDead()) {
 				it = particles.erase(it);
 				delete p;
+				if (it == particles.end())break;
 			}
-
+			else {
+				++it;
+			}
 		}
 	}
 
