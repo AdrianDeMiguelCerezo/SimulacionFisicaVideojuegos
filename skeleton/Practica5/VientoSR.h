@@ -11,6 +11,8 @@ public:
 	inline void setVelocidad(Vector3 v) { _vel = v; }
 	inline Vector3 getVelocidad() const { return _vel; }
 
+	inline void setCoefs(float c_R, float c_R2) { _coef_R = c_R;_coef_R2 = c_R2; }
+
 protected:
 	Vector3 _vel;
 	float _coef_R;

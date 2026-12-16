@@ -11,6 +11,8 @@ public:
 	inline void setCentro(Vector3 c) { _centro = c; }
 	inline void setIntensidad(float i) { _intensidad = i; }
 
+	inline void setCoefs(float c_R, float c_R2) { _coef_R = c_R;_coef_R2 = c_R2; }
+
 protected:
 	Vector3 _vel;
 	Vector3 _centro;
