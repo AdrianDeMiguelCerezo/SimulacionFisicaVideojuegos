@@ -76,14 +76,12 @@ void SistemaSolidoRigido::activarTorbellino(bool activa, Vector3 centro, float i
 	_torbellinoActivo = activa;
 	_torbellino.setCentro(centro);
 	_torbellino.setIntensidad(intensidad);
-	_torbellino.setCoefs(coef_R, coef_R2);
 }
 
 void SistemaSolidoRigido::activarViento(bool activa, Vector3 vel, float coef_R, float coef_R2)
 {
 	_vientoActivo = activa;
 	_viento.setVelocidad(vel);
-	_viento.setCoefs(coef_R, coef_R2);
 }
 
 void SistemaSolidoRigido::generadorSR()
