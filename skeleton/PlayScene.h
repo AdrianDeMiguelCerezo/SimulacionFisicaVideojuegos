@@ -9,13 +9,13 @@ public:
 	void init() override;
 	void cleanup() override;
 
-	void update(double dt) override {
-	}
+	void update(double dt) override;
 
 	void keyPress(unsigned char key, const physx::PxTransform& camera) override {
 	}
 
-	void shootProjectile(Vector3D dir, float x, float y) override;
-
+	void shootProjectile(float x, float y) override;
+private:
+	const float distFromCam = 50.0f;
 };
 

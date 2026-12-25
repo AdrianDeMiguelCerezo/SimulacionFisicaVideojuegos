@@ -96,7 +96,7 @@ void Particle::changeMass(float value) {
 	float vel_value_real = vel_r.dot(vel_r);
 	mass_s = mass_r * pow(vel_value_real / vel_value, 2);
 	if (mass_s < 0.1)mass_s = 0.1;
-	std::cout << mass_s << std::endl;
+	//std::cout << mass_s << std::endl;
 }
 
 void Particle::changeGravity(float value) {

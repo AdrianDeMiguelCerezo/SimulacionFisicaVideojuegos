@@ -12,8 +12,14 @@ void PlayScene::cleanup()
 {
 }
 
-void PlayScene::shootProjectile(Vector3D dir, float x, float y)
+void PlayScene::update(double dt)
 {
-	projectiles->addProjectile(new Particle(projectiles, Vector3D(x,0,y), Vector3D(500, 500, 500) * dir, 1, 0.6, true));
-	std::cout << "{" << dir.x << " " << dir.y << " " << dir.z << "} " << x << y << std::endl;
+	if (projectiles)projectiles->integrateSystem(dt);
+}
+
+void PlayScene::shootProjectile(float x, float y)
+{
+	x *= distFromCam;
+	y *= distFromCam;
+	projectiles->addProjectile(new Particle(projectiles, Vector3D(distFromCam, y,x), Vector3D(500, 500, 500) * GetCamera()->getDir(), 10, 1, true));
 }

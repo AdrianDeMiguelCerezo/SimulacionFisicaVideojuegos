@@ -201,6 +201,7 @@ void cleanupPhysics(bool interactive)
 // Function called when a key is pressed
 void keyPress(unsigned char key, const PxTransform& camera)
 {
+	std::cout << "keyMain" << std::endl;
 	PX_UNUSED(camera);
 
 	gEscenaP5.keyPress(key);

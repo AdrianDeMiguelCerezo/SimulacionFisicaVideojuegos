@@ -53,17 +53,14 @@ void SceneManager::update(double dt) {
 // permite centralizar atajos globales si se desea en el futuro.
 void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {
     // Teclas globales de navegación entre prácticas
-
-    //if (key == 'V') {
-    //    changeScene("EscenaVacia");
-    //    return; // Consumimos el evento para que no interfiera con la escena
-    //}
-
-    switch (key) {
-    case '0':
-        //std::cout << "change" << std::endl;
+    std::cout << "keySCeneMng" << std::endl;
+    if (key == 'V') {
+        changeScene("EscenaVacia");
+        return; // Consumimos el evento para que no interfiera con la escena
+    }
+    else if (key == ' ') {
         changeScene("EscenaJuego");
-        break;
+        return;
     }
 
     // Si no es una tecla de navegación global, se la pasamos a la escena activa
@@ -76,25 +73,30 @@ void SceneManager::handleMouseCallback(int x, int y)
 {
     float width = glutGet(GLUT_WINDOW_WIDTH);
     float height = glutGet(GLUT_WINDOW_HEIGHT);
+
+    Camera* cam = GetCamera();
     
-    Vector3D diff = Vector3D(0, 0, 0) - Vector3D(10, 0, 0);
+    Vector3D diff = cam->getEye() - cam->getDir();
     float diffMod = diff.magnitude();
     Vector3D w = diff / diffMod;
     
-    Vector3D mult = Vector3D(0, 1, 0) * w;
-    Vector3D u = mult / mult;
+    Vector3D mult= Vector3D(0, 1, 0).cross(w);
+    Vector3D u = mult;
 
     Vector3D v = w * u;
 
-    float alfa = 2 * ((x + 0.5) / width) - 1;
-    float beta = 1 - 2 * ((y + 0.5) / height);
+    float alfa = 2 * (x / width) - 1;
+    float beta = 1 - 2 * (y / height);
 
-    float aspectRatio = x / y;
+    float aspectRatio = width / height;
 
     double fovy = M_PI / 3;
 
-    Vector3D direction = u*(alfa * aspectRatio * tan(fovy / 2)) + (v - w)*(beta * tan(fovy / 2));
-    direction = direction.normalize();
+    std::cout << "u: {" << u.x << " " << u.y << " " << u.z << "}" << std::endl;
+    std::cout << "v: {" << v.x << " " << v.y << " " << v.z << "}" << std::endl;
+    std::cout << "w: {" << w.x << " " << w.y << " " << w.z << "}" << std::endl;
+    std::cout << "alfa: " << alfa << std::endl;
+    std::cout << "beta: " << beta << std::endl;
 
-    m_currentScene->shootProjectile(direction, x, y);
+    m_currentScene->shootProjectile(alfa* aspectRatio * tanf(fovy / 2), beta* tanf(fovy / 2));
 }
