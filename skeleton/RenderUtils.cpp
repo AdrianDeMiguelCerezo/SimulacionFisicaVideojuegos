@@ -4,6 +4,7 @@
 
 #include "core.hpp"
 #include "RenderUtils.hpp"
+#include "SceneManager.h"
 
 #define FIXED_STEP
 
@@ -66,6 +67,11 @@ void keyboardCallback(unsigned char key, int x, int y)
 void mouseCallback(int button, int state, int x, int y)
 {
 	sCamera->handleMouse(button, state, x, y);
+
+	if (button == GLUT_LEFT_BUTTON && state == GLUT_DOWN)
+	{
+		SceneManager::instance().handleMouseCallback(x, y);
+	}
 }
 
 void idleCallback()

@@ -75,6 +75,11 @@ Vector3D Vector3D::operator/(Vector3D vec) {
 	return Vector3D(x / vec.x, y / vec.y, z / vec.z);
 }
 
+Vector3D Vector3D::operator/(float den)
+{
+	return Vector3D(x / den, y / den, z / den);
+}
+
 bool Vector3D::operator==(Vector3D vec) {
 	return x == vec.x && y == vec.y && z == vec.z;
 }

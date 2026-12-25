@@ -111,68 +111,67 @@ public:
     }
 
     void keyPress(unsigned char key, const physx::PxTransform& camera) override {
-        if (key == 'r' || key == 'R') {
-            m_transform.p = physx::PxVec3(0.0f, 10.0f, 0.0f); // Reset
-        }
+        //if (key == 'r' || key == 'R') {
+        //    m_transform.p = physx::PxVec3(0.0f, 10.0f, 0.0f); // Reset
+        //}
 
-        //Disparar proyectil
-        if (key == 'p') {
-            Camera* cam = GetCamera();
-            projectiles->addProjectile(new Particle(projectiles, cam->getTransform().p, Vector3D(500, 500, 500) * Vector3D(cam->getDir()), 1, 0.6, true));
-        }
+        ////Disparar proyectil
+        //if (key == 'p') {
+        //    Camera* cam = GetCamera();
+        //    projectiles->addProjectile(new Particle(projectiles, cam->getTransform().p, Vector3D(500, 500, 500) * Vector3D(cam->getDir()), 1, 0.6, true));
+        //}
 
-        //Disparar proyectil cubico que vaya mas lento
-        if (key == 'P') {
-            Camera* cam = GetCamera();
-            projectiles->addProjectile(new Particle(projectiles, cam->getTransform().p, Vector3D(250, 250, 250) * Vector3D(cam->getDir()), 10, 0.6, true,
-                physx::PxBoxGeometry(2.0f,2.0f,2.0f), Vector4(1, 1, 1, 1)));
-        }
+        ////Disparar proyectil cubico que vaya mas lento
+        //if (key == 'P') {
+        //    Camera* cam = GetCamera();
+        //    projectiles->addProjectile(new Particle(projectiles, cam->getTransform().p, Vector3D(250, 250, 250) * Vector3D(cam->getDir()), 10, 0.6, true,
+        //        physx::PxBoxGeometry(2.0f,2.0f,2.0f), Vector4(1, 1, 1, 1)));
+        //}
 
-        if (key == 'b') {
-            spring->setK(100);
-            spring2->setK(100);
-            anch_spring->setK(300);
-        }
-        if (key == 'B') {
-            spring->setK(1);
-            spring2->setK(1);
-            anch_spring->setK(1);
-        }
+        //if (key == 'b') {
+        //    spring->setK(100);
+        //    spring2->setK(100);
+        //    anch_spring->setK(300);
+        //}
+        //if (key == 'B') {
+        //    spring->setK(1);
+        //    spring2->setK(1);
+        //    anch_spring->setK(1);
+        //}
 
-        //Cambiar estado de activo de la gravedad
-        if (key == 'g' || key == 'G') {
-            grav_force->setActive(!grav_force->getActive());
-        }
+        ////Cambiar estado de activo de la gravedad
+        //if (key == 'g' || key == 'G') {
+        //    grav_force->setActive(!grav_force->getActive());
+        //}
 
-        //Cambiar el estado de activo del viento
-        if (key == 'h' || key == 'H') {
-            wind_force->setActive(!wind_force->getActive());
-        }
+        ////Cambiar el estado de activo del viento
+        //if (key == 'h' || key == 'H') {
+        //    wind_force->setActive(!wind_force->getActive());
+        //}
 
-        //Cambiar el estado de activo del torbellino
-        if (key == 'j' || key == 'J') {
-            twister->setActive(!twister->getActive());
-        }
+        ////Cambiar el estado de activo del torbellino
+        //if (key == 'j' || key == 'J') {
+        //    twister->setActive(!twister->getActive());
+        //}
 
-        //Cambiar el estado de activo de la explosion
-        if (key == 'E') {
-            explosion->setActive(!explosion->getActive());
-        }
+        ////Cambiar el estado de activo de la explosion
+        //if (key == 'E') {
+        //    explosion->setActive(!explosion->getActive());
+        //}
 
 
-        //Explotar
-        if (key == 'e') {
-            explosion->explode();
-        }
+        ////Explotar
+        //if (key == 'e') {
+        //    explosion->explode();
+        //}
 
-        //Activar/desactivar generadores de particulas
-        if (key == 'l') {
-            part_syst_1->setGenActive(!part_syst_1->getGenActive());
-        }
-        if (key == 'L') {
-            part_syst_2->setGenActive(!part_syst_2->getGenActive());
-        }
-
+        ////Activar/desactivar generadores de particulas
+        //if (key == 'l') {
+        //    part_syst_1->setGenActive(!part_syst_1->getGenActive());
+        //}
+        //if (key == 'L') {
+        //    part_syst_2->setGenActive(!part_syst_2->getGenActive());
+        //}
 
     }
 

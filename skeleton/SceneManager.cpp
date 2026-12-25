@@ -1,6 +1,12 @@
 #include "SceneManager.h"
 #include <iostream>
 
+
+#define _USE_MATH_DEFINES
+#include <math.h>
+
+
+
 // Solicita el cambio de escena. Si el nombre no está registrado, se escribe
 // un error en stderr y la solicitud se ignora.
 void SceneManager::changeScene(const std::string& name) {
@@ -48,14 +54,15 @@ void SceneManager::update(double dt) {
 void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {
     // Teclas globales de navegación entre prácticas
 
-    if (key == 'V') {
-        changeScene("EscenaVacia");
-        return; // Consumimos el evento para que no interfiera con la escena
-    }
+    //if (key == 'V') {
+    //    changeScene("EscenaVacia");
+    //    return; // Consumimos el evento para que no interfiera con la escena
+    //}
 
     switch (key) {
     case '0':
-        changeScene("Escena0");
+        //std::cout << "change" << std::endl;
+        changeScene("EscenaJuego");
         break;
     }
 
@@ -63,4 +70,31 @@ void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraT
     if (m_currentScene != nullptr) {
         m_currentScene->keyPress(key, cameraTransform);
     }
+}
+
+void SceneManager::handleMouseCallback(int x, int y)
+{
+    float width = glutGet(GLUT_WINDOW_WIDTH);
+    float height = glutGet(GLUT_WINDOW_HEIGHT);
+    
+    Vector3D diff = Vector3D(0, 0, 0) - Vector3D(10, 0, 0);
+    float diffMod = diff.magnitude();
+    Vector3D w = diff / diffMod;
+    
+    Vector3D mult = Vector3D(0, 1, 0) * w;
+    Vector3D u = mult / mult;
+
+    Vector3D v = w * u;
+
+    float alfa = 2 * ((x + 0.5) / width) - 1;
+    float beta = 1 - 2 * ((y + 0.5) / height);
+
+    float aspectRatio = x / y;
+
+    double fovy = M_PI / 3;
+
+    Vector3D direction = u*(alfa * aspectRatio * tan(fovy / 2)) + (v - w)*(beta * tan(fovy / 2));
+    direction = direction.normalize();
+
+    m_currentScene->shootProjectile(direction, x, y);
 }
