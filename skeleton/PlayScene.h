@@ -26,5 +26,7 @@ private:
 
 	SistemaSolidoRigido* _sistema;
 	SolidoRigido* _suelo;
+
+	ParticleGenerator* mist = nullptr;
 };
 

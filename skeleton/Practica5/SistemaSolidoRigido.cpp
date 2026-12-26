@@ -1,6 +1,6 @@
 #include "SistemaSolidoRigido.h"
 
-SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _u(-1.0f, 1.0f)
+SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _u(-25.0f, 25.0f)
 {
 	_physics = physics;
 	_scene = scene;
@@ -14,8 +14,9 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 	_vientoActivo = true;
 	_torbellinoActivo = false;
 
-	_origen = Vector3(400.0f, 20.0f, 0.0f);
+	_origen = Vector3(400.0f, 0.0f, 0.0f);
 	_velocidadMedia = Vector3(0.0f, 0.0f, 0.0f);
+
 }
 
 SistemaSolidoRigido::~SistemaSolidoRigido()
@@ -88,15 +89,16 @@ void SistemaSolidoRigido::generadorSR()
 {
 	// Probad a cambiar estas dos constantes para ver como afecta.
 	const float media = 0.0f;
-	const float desviacion = 2.0f;
+	const float desviacion = 10.0f;
 	std::normal_distribution<float> gauss(media, desviacion);
 
-	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng)) * 5.0f;
+	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng));
 	Vector3 vel = _velocidadMedia + Vector3(gauss(_rng), gauss(_rng), gauss(_rng));
-	Vector4 color(0.2f, 0.6f, 1.0f, 1.0f);
+	Vector4 color(0.8f, 0.0f, 0.0f, 1.0f);
 
-	SolidoRigido* nuevo = crearCajaDinamica(_physics, _scene, PxTransform(pos), Vector3(1.0f, 1.0f, 1.0f), _densidad, color, 15.0f);
-	nuevo->comprobarDinamico()->setLinearVelocity(vel);
+	SolidoRigido* nuevo = crearCajaDinamica(_physics, _scene, PxTransform(pos), Vector3(10.0f, 10.0f, 10.0f), _densidad, color, 15.0f);
+	nuevo->comprobarDinamico()->setLinearVelocity(Vector3(0,0,0));
+	nuevo->bloquearTraslacionParaJuego();
 
 	agregar(nuevo);
 }

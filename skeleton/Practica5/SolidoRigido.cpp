@@ -27,6 +27,12 @@ void SolidoRigido::bloquearTraslacion()
 	if (d) d->setRigidDynamicLockFlags(PxRigidDynamicLockFlag::eLOCK_LINEAR_X | PxRigidDynamicLockFlag::eLOCK_LINEAR_Y | PxRigidDynamicLockFlag::eLOCK_LINEAR_Z);
 }
 
+void SolidoRigido::bloquearTraslacionParaJuego()
+{
+	PxRigidDynamic* d = comprobarDinamico();
+	if (d) d->setRigidDynamicLockFlags(PxRigidDynamicLockFlag::eLOCK_LINEAR_Z | PxRigidDynamicLockFlag::eLOCK_ANGULAR_X);
+}
+
 Vector3 SolidoRigido::calcularInerciaCaja(float masa, Vector3 mitades)
 {
 	// TODO Actividad 2: usa la formula del cuboide solido del Anexo (a partir de las semi-medidas "mitades") para

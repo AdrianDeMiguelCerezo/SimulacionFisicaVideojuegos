@@ -33,7 +33,7 @@ private:
 	RenderItem* renderItem;
 	bool init = false;
 
-	float time_limit = 20.0f;
+	float time_limit = 10.0f;
 	float time = 0.0f;
 
 	float max_distance = 5000.0f;
