@@ -5,16 +5,16 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 	_physics = physics;
 	_scene = scene;
 
-	_generando = false;
-	_frecuencia = 1.0f;
+	_generando = true;
+	_frecuencia = 3.0f;
 	_tiempoDesdeUltimo = 0.0f;
 	_densidad = 1.0f;
 
-	_gravedadActiva = false;
-	_vientoActivo = false;
+	_gravedadActiva = true;
+	_vientoActivo = true;
 	_torbellinoActivo = false;
 
-	_origen = Vector3(0.0f, 20.0f, 0.0f);
+	_origen = Vector3(400.0f, 20.0f, 0.0f);
 	_velocidadMedia = Vector3(0.0f, 0.0f, 0.0f);
 }
 

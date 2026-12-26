@@ -1,9 +1,10 @@
 #pragma once
 #include "Scene.h"
+
 class PlayScene:public Scene
 {
 public:
-	PlayScene(std::string name) :Scene(std::move(name)) {}
+	PlayScene(std::string name);
 	virtual ~PlayScene() {};
 
 	void init() override;
@@ -15,7 +16,15 @@ public:
 	}
 
 	void shootProjectile(float x, float y) override;
+
+	void passPhysics(PxPhysics* _phys, PxScene* _sc) override;
 private:
 	const float distFromCam = 50.0f;
+	bool phys_passed = false;
+	PxPhysics* _physics;
+	PxScene* _scene;
+
+	SistemaSolidoRigido* _sistema;
+	SolidoRigido* _suelo;
 };
 

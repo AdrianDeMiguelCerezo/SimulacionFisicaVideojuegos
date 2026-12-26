@@ -116,6 +116,8 @@ void initPhysics(bool interactive)
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaJuego");
 
+	
+
 
 	
 }
@@ -128,6 +130,8 @@ void stepPhysics(bool interactive, double t)
 	PX_UNUSED(interactive);
 	
 	if (!gScene) return;
+
+	
 
 	// Accumulate time and step the physics simulation in fixed timesteps
 	gPhysicsTimeAccumulator += t;
@@ -147,6 +151,7 @@ void stepPhysics(bool interactive, double t)
 		gPhysicsTimeAccumulator -= gFixedTimestep;
 	}
 	SceneManager::instance().update(t);
+	SceneManager::instance().getCurrentScene()->passPhysics(gPhysics, gScene);
 }
 
 

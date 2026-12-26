@@ -9,6 +9,8 @@
 #include "ExplosionGenerator.h"
 #include "AnchoredSpringFG.h"
 #include "BuoyancyForceGenerator.h"
+#include "Practica5/SolidoRigido.h"
+#include "Practica5/SistemaSolidoRigido.h"
 
 // Clase base para las distintas escenas de la aplicación.
 // Provee la interfaz mínima que debe implementar cualquier escena:
@@ -39,6 +41,8 @@ public:
     [[nodiscard]] const std::string& getName() const { return m_name; }
 
     virtual void shootProjectile(float x, float y) {};
+
+    virtual void passPhysics(PxPhysics* _phys, PxScene* _sc) {};
 
 protected:
     // Nombre de la escena (útil para identificarla en menús o logs).
