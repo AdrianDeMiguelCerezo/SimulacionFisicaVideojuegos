@@ -3,7 +3,7 @@
 
 BuoyancyForceGenerator::BuoyancyForceGenerator(float h, float V, float d,float waterHeight):_height(h),_volume(V),_liquid_density(d),waterHeight(waterHeight)
 {
-	liquid_plane = new Particle(nullptr, Vector3D(0, 0, 0), Vector3D(0, 0, 0), 1.0f, 0, false, physx::PxBoxGeometry(1000.0f, 1.0f, 1000.0f), Vector4(0.0f, 0.0f, 1.0f, 1.0f));
+	liquid_plane = new Particle(nullptr, Vector3D(0, -50.0f, 0), Vector3D(0, 0, 0), 1.0f, 0, false, physx::PxBoxGeometry(1000.0f, 1.0f, 1000.0f), Vector4(0.0f, 0.0f, 1.0f, 1.0f));
 }
 
 void BuoyancyForceGenerator::updateForce(Particle* particle, double time)

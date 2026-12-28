@@ -26,7 +26,11 @@ private:
 
 	SistemaSolidoRigido* _sistema;
 	SolidoRigido* _suelo;
+	SolidoRigido* _techo;
 
 	ParticleGenerator* mist = nullptr;
+	ParticleGenerator* waterfall = nullptr;
+
+	ParticleSystem* ocean = nullptr;
 };
 

@@ -9,7 +9,7 @@ using namespace physx;
 // Envoltorio sobre un actor de PhysX (estatico o dinamico) que le añade dibujado y tiempo de vida.
 class SolidoRigido {
 public:
-	SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre = "solido", float vidaMax = -1.0f);
+	SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre = "solido", float vidaMax = -1.0f,int _max_hp_value=3);
 	virtual ~SolidoRigido();
 
 	inline bool esDinamico() const { return _actor->is<PxRigidDynamic>() != nullptr; }
@@ -19,7 +19,11 @@ public:
 
 	inline void actualizarVida(float t) { _vida += t; }
 	// Si vidaMax es negativa el solido no muere nunca por tiempo (p.ej. un suelo estatico).
-	inline bool debeMorir() const { return _vidaMax >= 0.0f && _vida > _vidaMax; }
+	inline bool debeMorir() const { return _hp_value<=0; }
+
+	inline void hit() { _hp_value -= 1; }
+
+
 
 	// Aplica un par puro (no produce fuerza lineal). Solo tiene efecto si el solido es dinamico.
 	void aplicarParPuro(Vector3 par);
@@ -38,4 +42,6 @@ protected:
 	RenderItem* _renderItem;
 	float _vida;
 	float _vidaMax;
+	int _max_hp_value;
+	int _hp_value;
 };

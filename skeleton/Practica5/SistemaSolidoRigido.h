@@ -41,10 +41,18 @@ public:
 	static SolidoRigido* crearCajaEstatica(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, Vector4 color);
 	static SolidoRigido* crearCajaDinamicaInerciaManual(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, float masa, Vector3 inercia, Vector4 color, float vidaMax = -1.0f);
 
+	static SolidoRigido* crearEsferaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, float radius, float densidad, Vector4 color);
+
+	static SolidoRigido* crearCapsulaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, float radius,float half_height, float densidad, Vector4 color);
+
 protected:
 	// Genera un nuevo solido en una posicion con dispersion uniforme y con una velocidad que sigue una
 	// distribucion gaussiana (media y desviacion tipica definidas como constantes dentro de la funcion).
 	void generadorSR();
+
+	void generadorSmall();
+
+	void generadorBig();
 
 	PxPhysics* _physics;
 	PxScene* _scene;
@@ -60,6 +68,14 @@ protected:
 	float _frecuencia; // segundos entre generaciones
 	float _tiempoDesdeUltimo;
 	float _densidad;
+
+	float _frecuencia_small;
+	float _tiempoDesdeUltimo_small;
+	float _densidad_small;
+
+	float _frecuencia_big;
+	float _tiempoDesdeUltimo_big;
+	float _densidad_big;
 
 	bool _gravedadActiva;
 	bool _vientoActivo;

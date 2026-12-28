@@ -6,9 +6,17 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 	_scene = scene;
 
 	_generando = true;
-	_frecuencia = 3.0f;
+	_frecuencia = 5.0f;
 	_tiempoDesdeUltimo = 0.0f;
 	_densidad = 1.0f;
+
+	_frecuencia_small = 7.0f;
+	_tiempoDesdeUltimo_small = 0.0f;
+	_densidad_small = 0.5f;
+
+	_frecuencia_big = 15.0f;
+	_tiempoDesdeUltimo_big = 0.0f;
+	_densidad_big = 2.0f;
 
 	_gravedadActiva = true;
 	_vientoActivo = true;
@@ -31,6 +39,18 @@ void SistemaSolidoRigido::update(float t)
 	if (_generando && _tiempoDesdeUltimo > _frecuencia) {
 		generadorSR();
 		_tiempoDesdeUltimo = 0.0f;
+	}
+
+	_tiempoDesdeUltimo_small += t;
+	if (_generando && _tiempoDesdeUltimo_small > _frecuencia_small) {
+		generadorSmall();
+		_tiempoDesdeUltimo_small = 0.0f;
+	}
+
+	_tiempoDesdeUltimo_big += t;
+	if (_generando && _tiempoDesdeUltimo_big > _frecuencia_big) {
+		generadorBig();
+		_tiempoDesdeUltimo_big = 0.0f;
 	}
 
 	// Aplica todas las fuerzas registradas (gravedad, viento, torbellino) ANTES de que main.cpp
@@ -103,6 +123,31 @@ void SistemaSolidoRigido::generadorSR()
 	agregar(nuevo);
 }
 
+void SistemaSolidoRigido::generadorSmall()
+{
+
+	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng));
+	Vector4 color(0.0f, 0.0f, 1.0f, 1.0f);
+
+	SolidoRigido* nuevo = crearEsferaDinamica(_physics, _scene, PxTransform(pos), 10.0f, _densidad_small, color);
+	nuevo->comprobarDinamico()->setLinearVelocity(Vector3(0, 0, 0));
+	nuevo->bloquearTraslacionParaJuego();
+
+	agregar(nuevo);
+}
+
+void SistemaSolidoRigido::generadorBig()
+{
+	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng));
+	Vector4 color(1.0f, 1.0f, 0.0f, 1.0f);
+
+	SolidoRigido* nuevo = crearCapsulaDinamica(_physics, _scene, PxTransform(pos), 20.0f,30.0f, _densidad_big, color);
+	nuevo->comprobarDinamico()->setLinearVelocity(Vector3(0, 0, 0));
+	nuevo->bloquearTraslacionParaJuego();
+
+	agregar(nuevo);
+}
+
 SolidoRigido* SistemaSolidoRigido::crearCajaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, float densidad, Vector4 color, float vidaMax)
 {
 	// Creamos el solido rigido (SR) de Physx segun lo visto en la teoria.
@@ -128,7 +173,7 @@ SolidoRigido* SistemaSolidoRigido::crearCajaEstatica(PxPhysics* physics, PxScene
 
 	// Genero un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
-	return new SolidoRigido(actor, ri, "suelo", -1.0f);
+	return new SolidoRigido(actor, ri, "suelo", -1.0f,6);
 }
 
 SolidoRigido* SistemaSolidoRigido::crearCajaDinamicaInerciaManual(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, float masa, Vector3 inercia, Vector4 color, float vidaMax)
@@ -143,4 +188,32 @@ SolidoRigido* SistemaSolidoRigido::crearCajaDinamicaInerciaManual(PxPhysics* phy
 
 	RenderItem* ri = new RenderItem(forma, actor, color);
 	return new SolidoRigido(actor, ri, "caja_inercia", vidaMax);
+}
+
+SolidoRigido* SistemaSolidoRigido::crearEsferaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, float radius, float densidad, Vector4 color)
+{
+	PxRigidDynamic* actor = physics->createRigidDynamic(pose);
+	PxShape* forma = CreateShape(PxSphereGeometry(radius));
+	actor->attachShape(*forma);
+	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
+	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
+	scene->addActor(*actor);
+
+	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
+	RenderItem* ri = new RenderItem(forma, actor, color);
+	return new SolidoRigido(actor, ri, "esfera",-1,3);
+}
+
+SolidoRigido* SistemaSolidoRigido::crearCapsulaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, float radius,float half_height, float densidad, Vector4 color)
+{
+	PxRigidDynamic* actor = physics->createRigidDynamic(pose);
+	PxShape* forma = CreateShape(PxCapsuleGeometry(radius,half_height));
+	actor->attachShape(*forma);
+	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
+	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
+	scene->addActor(*actor);
+
+	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
+	RenderItem* ri = new RenderItem(forma, actor, color);
+	return new SolidoRigido(actor, ri, "capsula", -1, 10);
 }
