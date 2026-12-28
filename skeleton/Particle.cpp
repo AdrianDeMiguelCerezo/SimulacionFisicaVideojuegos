@@ -108,6 +108,8 @@ void Particle::changeGravity(float value) {
 
 
 bool Particle::isDead() {
+	if (dead)return true;
+
 	Vector3D pos = Vector3D(pose.p);
 	if (time >= time_limit || (getDistanceBetween(pos) >= max_distance)) {
 		return true;

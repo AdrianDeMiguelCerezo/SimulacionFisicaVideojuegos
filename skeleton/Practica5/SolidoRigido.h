@@ -9,7 +9,8 @@ using namespace physx;
 // Envoltorio sobre un actor de PhysX (estatico o dinamico) que le añade dibujado y tiempo de vida.
 class SolidoRigido {
 public:
-	SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre = "solido", float vidaMax = -1.0f,int _max_hp_value=3);
+	enum SIZE{ NORMAL,SMALL,BIG };
+	SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre = "solido", float vidaMax = -1.0f,int _max_hp_value=3,SIZE size=SIZE::NORMAL);
 	virtual ~SolidoRigido();
 
 	inline bool esDinamico() const { return _actor->is<PxRigidDynamic>() != nullptr; }
@@ -22,6 +23,8 @@ public:
 	inline bool debeMorir() const { return _hp_value<=0; }
 
 	inline void hit() { _hp_value -= 1; }
+
+	SIZE getSize() { return size; }
 
 
 
@@ -44,4 +47,5 @@ protected:
 	float _vidaMax;
 	int _max_hp_value;
 	int _hp_value;
+	SIZE size;
 };

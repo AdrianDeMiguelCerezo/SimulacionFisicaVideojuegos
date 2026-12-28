@@ -39,6 +39,8 @@ void PlayScene::init()
 	Particle* floating_block = new Particle(ocean, Vector3D(400.0f, -80.0f, 100.0f), Vector3D(0, 0, 0), 20, 0.8, false, physx::PxBoxGeometry(30.0f, 30.0f, 30.0f), Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	ocean->addParticle(floating_block);
 	ocean->addForcesToParticle(floating_block);
+
+	
 }
 
 void PlayScene::cleanup()
@@ -76,6 +78,19 @@ void PlayScene::passPhysics(PxPhysics* _phys, PxScene* _sc)
 		_suelo = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(0.0f, -30.0f, 0.0f)), Vector3(500.0f, 0.5f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
 		_techo = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(0.0f, 30.0f, 0.0f)), Vector3(500.0f, 0.5f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
 		phys_passed = true;
+	}
+}
+
+void PlayScene::checkCollisions()
+{
+	std::vector<SolidoRigido*> _solidos = _sistema->getSolidos();
+	std::vector<Particle*> _proj = projectiles->getProjectiles();
+	
+
+	for (auto it : _proj) {
+		for (auto sol : _solidos) {
+			
+		}
 	}
 }
 	

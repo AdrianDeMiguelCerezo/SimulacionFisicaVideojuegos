@@ -39,5 +39,7 @@ public:
 
 	bool getGenActive() { return generators_active; }
 
+	std::vector<Particle*> getProjectiles() { return projectiles; }
+
 };
 

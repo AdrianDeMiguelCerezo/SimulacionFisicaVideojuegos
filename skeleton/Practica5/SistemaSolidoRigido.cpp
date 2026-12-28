@@ -127,7 +127,7 @@ void SistemaSolidoRigido::generadorSmall()
 {
 
 	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng));
-	Vector4 color(0.0f, 0.0f, 1.0f, 1.0f);
+	Vector4 color(0.5f, 0.0f, 1.0f, 1.0f);
 
 	SolidoRigido* nuevo = crearEsferaDinamica(_physics, _scene, PxTransform(pos), 10.0f, _densidad_small, color);
 	nuevo->comprobarDinamico()->setLinearVelocity(Vector3(0, 0, 0));
@@ -201,12 +201,23 @@ SolidoRigido* SistemaSolidoRigido::crearEsferaDinamica(PxPhysics* physics, PxSce
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
-	return new SolidoRigido(actor, ri, "esfera",-1,3);
+	return new SolidoRigido(actor, ri, "esfera",-1,3, SolidoRigido::SIZE::SMALL);
 }
 
 SolidoRigido* SistemaSolidoRigido::crearCapsulaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, float radius,float half_height, float densidad, Vector4 color)
 {
-	PxRigidDynamic* actor = physics->createRigidDynamic(pose);
+	//90 grados eje Y, 45 grados eje Z
+	//Pares->(0,1,0,90),(0,0,1,45)
+	//Cuaterniones->(0.707,0,0.707,0),(0.9239,0,0,0.3827)-->(cos(45),0,sin(45),0),(cos(22.5),0,0,sin(22.5))
+	//Rotacion intrinseca asi que q=q1*q2
+
+	PxQuat q1 = PxQuat(cos(45), 0, sin(45), 0);
+	PxQuat q2 = PxQuat(cos(22.5), 0, 0, sin(22.5));
+	PxQuat q = q1*q2;
+
+	PxTransform trans(pose.p, q.getNormalized());
+
+	PxRigidDynamic* actor = physics->createRigidDynamic(trans);
 	PxShape* forma = CreateShape(PxCapsuleGeometry(radius,half_height));
 	actor->attachShape(*forma);
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
@@ -215,5 +226,5 @@ SolidoRigido* SistemaSolidoRigido::crearCapsulaDinamica(PxPhysics* physics, PxSc
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
-	return new SolidoRigido(actor, ri, "capsula", -1, 10);
+	return new SolidoRigido(actor, ri, "capsula", -1, 10,SolidoRigido::SIZE::BIG);
 }

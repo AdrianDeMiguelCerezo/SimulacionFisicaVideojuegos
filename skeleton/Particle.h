@@ -44,6 +44,8 @@ private:
 
 	ParticleSystem* ps = nullptr;
 
+	bool dead = false;
+
 public:
 	Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,float damping, bool is_proj=false,const physx::PxGeometry& geo = physx::PxSphereGeometry(2.0f),Vector4 mat=Vector4(0.0f,0.0f,0.0f,1.0f));
 	~Particle();
@@ -64,6 +66,8 @@ public:
 	void changeGravity(float value);
 
 	bool isDead();
+	
+	void markDead() { dead = true; }
 
 	float getDistanceBetween(Vector3D curr_pos);
 
