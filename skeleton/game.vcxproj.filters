@@ -34,6 +34,7 @@
     <ClCompile Include="Practica5\TorbellinoSR.cpp" />
     <ClCompile Include="Practica5\VientoSR.cpp" />
     <ClCompile Include="PlayScene.cpp" />
+    <ClCompile Include="CollisionHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -72,6 +73,7 @@
     <ClInclude Include="Practica5\TorbellinoSR.h" />
     <ClInclude Include="Practica5\VientoSR.h" />
     <ClInclude Include="PlayScene.h" />
+    <ClInclude Include="CollisionHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

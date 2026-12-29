@@ -158,6 +158,8 @@ SolidoRigido* SistemaSolidoRigido::crearCajaDinamica(PxPhysics* physics, PxScene
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
 	scene->addActor(*actor);
 
+	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD,true);
+
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
 	return new SolidoRigido(actor, ri, "caja", vidaMax);
@@ -199,6 +201,8 @@ SolidoRigido* SistemaSolidoRigido::crearEsferaDinamica(PxPhysics* physics, PxSce
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
 	scene->addActor(*actor);
 
+	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
+
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
 	return new SolidoRigido(actor, ri, "esfera",-1,3, SolidoRigido::SIZE::SMALL);
@@ -223,6 +227,8 @@ SolidoRigido* SistemaSolidoRigido::crearCapsulaDinamica(PxPhysics* physics, PxSc
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
 	scene->addActor(*actor);
+
+	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);

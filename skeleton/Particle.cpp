@@ -2,7 +2,8 @@
 #include "ForceGenerator.h"
 #include "ParticleSystem.h"
 
-Particle::Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,float damping,bool is_proj,const physx::PxGeometry& geo,Vector4 mat) :
+Particle::Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,float damping,bool is_proj,const physx::PxGeometry& geo,Vector4 mat,
+	physx::PxPhysics* physics, physx::PxScene* scene) :
 	ps(ps),start_pos(pos),pose(pos), vel_r(vel_r), mass_r(mass), damping(damping),is_projectile(is_proj) {
 	
 	renderItem = new RenderItem(CreateShape(geo), &pose, mat);
@@ -10,6 +11,14 @@ Particle::Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,fl
 		
 		vel = Vector3D(vel_r.x / vel_s, vel_r.y / vel_s, vel_r.z / vel_s);
 		changeMass(0);
+
+		actor = physics->createRigidDynamic(pose);
+		physx::PxShape* forma = CreateShape(physx::PxSphereGeometry(2.0f));
+		actor->attachShape(*forma);
+		actor->setActorFlag(physx::PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
+		scene->addActor(*actor);
+
+		actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
 	}
 	else {
 		mass_s = mass_r;
@@ -88,6 +97,7 @@ void Particle::integrate_force(double t)
 	time += t;
 
 	_force = Vector3(0, 0, 0);
+	if(actor)actor->setGlobalPose(pose);
 }
 
 void Particle::changeMass(float value) {

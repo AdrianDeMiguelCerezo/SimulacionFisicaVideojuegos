@@ -14,6 +14,7 @@ void PlayScene::init()
 	part_syst_1 = new ParticleSystem();
 	part_syst_2 = new ParticleSystem();
 	ocean = new ParticleSystem();
+	col_handler = new CollisionHandler();
 
 	Camera* mCam = GetCamera();
 	mCam->setTransform(physx::PxVec3(0, 0, 0), physx::PxVec3(10, 0, 0));
@@ -66,7 +67,8 @@ void PlayScene::shootProjectile(float x, float y)
 {
 	x *= distFromCam;
 	y *= distFromCam;
-	projectiles->addProjectile(new Particle(projectiles, Vector3D(distFromCam, y,x), Vector3D(500, 500, 500) * GetCamera()->getDir(), 10, 1, true));
+	projectiles->addProjectile(new Particle(projectiles, Vector3D(distFromCam, y,x), Vector3D(500, 500, 500) * GetCamera()->getDir(), 10, 1, true,physx::PxSphereGeometry(2.0f),
+		Vector4(0,0,0,1),_physics,_scene));
 }
 
 void PlayScene::passPhysics(PxPhysics* _phys, PxScene* _sc)
@@ -85,11 +87,13 @@ void PlayScene::checkCollisions()
 {
 	std::vector<SolidoRigido*> _solidos = _sistema->getSolidos();
 	std::vector<Particle*> _proj = projectiles->getProjectiles();
-	
 
+	const int size = _solidos.size();
+	
+	physx::PxTriggerPair* pairs;
 	for (auto it : _proj) {
+		int i = 0;
 		for (auto sol : _solidos) {
-			
 		}
 	}
 }

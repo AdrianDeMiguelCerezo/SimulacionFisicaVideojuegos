@@ -1,5 +1,6 @@
 #pragma once
 #include "Scene.h"
+#include "CollisionHandler.h"
 
 class PlayScene:public Scene
 {
@@ -34,5 +35,7 @@ private:
 	ParticleGenerator* waterfall = nullptr;
 
 	ParticleSystem* ocean = nullptr;
+
+	CollisionHandler* col_handler = nullptr;
 };
 
