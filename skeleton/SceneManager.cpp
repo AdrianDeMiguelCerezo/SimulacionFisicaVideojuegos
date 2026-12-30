@@ -29,6 +29,7 @@ void SceneManager::applyPendingSceneChange() {
 
     m_currentScene = m_factories[m_pendingSceneName]();
     if (m_currentScene) {
+        m_currentScene->passPhysics(physics, scene);
         m_currentScene->init();
         std::cout << "[SceneManager] Escena cargada: " << m_pendingSceneName << "\n";
     }
@@ -54,14 +55,14 @@ void SceneManager::update(double dt) {
 void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {
     // Teclas globales de navegación entre prácticas
     std::cout << "keySCeneMng" << std::endl;
-    if (key == 'V') {
-        changeScene("EscenaVacia");
-        return; // Consumimos el evento para que no interfiera con la escena
-    }
-    else if (key == ' ') {
-        changeScene("EscenaJuego");
-        return;
-    }
+    //if (key == 'V') {
+    //    changeScene("EscenaVacia");
+    //    return; // Consumimos el evento para que no interfiera con la escena
+    //}
+    //else if (key == ' ') {
+    //    changeScene("EscenaJuego");
+    //    return;
+    //}
 
     // Si no es una tecla de navegación global, se la pasamos a la escena activa
     if (m_currentScene != nullptr) {
@@ -92,11 +93,11 @@ void SceneManager::handleMouseCallback(int x, int y)
 
     double fovy = M_PI / 3;
 
-    std::cout << "u: {" << u.x << " " << u.y << " " << u.z << "}" << std::endl;
-    std::cout << "v: {" << v.x << " " << v.y << " " << v.z << "}" << std::endl;
-    std::cout << "w: {" << w.x << " " << w.y << " " << w.z << "}" << std::endl;
-    std::cout << "alfa: " << alfa << std::endl;
-    std::cout << "beta: " << beta << std::endl;
+    //std::cout << "u: {" << u.x << " " << u.y << " " << u.z << "}" << std::endl;
+    //std::cout << "v: {" << v.x << " " << v.y << " " << v.z << "}" << std::endl;
+    //std::cout << "w: {" << w.x << " " << w.y << " " << w.z << "}" << std::endl;
+    //std::cout << "alfa: " << alfa << std::endl;
+    //std::cout << "beta: " << beta << std::endl;
 
     m_currentScene->shootProjectile(alfa* aspectRatio * tanf(fovy / 2), beta* tanf(fovy / 2));
 }

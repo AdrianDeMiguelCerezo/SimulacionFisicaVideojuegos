@@ -10,7 +10,7 @@ using namespace physx;
 class SolidoRigido {
 public:
 	enum SIZE{ NORMAL,SMALL,BIG };
-	SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre = "solido", float vidaMax = -1.0f,int _max_hp_value=3,SIZE size=SIZE::NORMAL);
+	SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre = "solido", float vidaMax = -1.0f,int max_hp_value=999,SIZE siz=SIZE::NORMAL);
 	virtual ~SolidoRigido();
 
 	inline bool esDinamico() const { return _actor->is<PxRigidDynamic>() != nullptr; }
@@ -26,6 +26,7 @@ public:
 
 	SIZE getSize() { return size; }
 
+	inline int getVida() { return _hp_value; }
 
 
 	// Aplica un par puro (no produce fuerza lineal). Solo tiene efecto si el solido es dinamico.

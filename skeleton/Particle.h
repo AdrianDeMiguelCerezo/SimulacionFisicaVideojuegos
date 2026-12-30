@@ -87,5 +87,7 @@ public:
 	float getMass() { return mass_s; }
 
 	physx::PxRigidDynamic* getActor() { return actor; }
+
+	ParticleSystem* getPartSyst() { return ps; }
 };
 

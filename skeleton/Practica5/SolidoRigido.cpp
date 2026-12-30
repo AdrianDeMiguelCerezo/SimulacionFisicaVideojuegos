@@ -1,15 +1,15 @@
 #include "SolidoRigido.h"
 
-SolidoRigido::SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre, float vidaMax,int _max_hp_value,SIZE size)
+SolidoRigido::SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const std::string& nombre, float vidaMax,int max_hp_value,SIZE siz)
 {
 	_actor = actor;
 	_renderItem = renderItem;
 	_nombre = nombre;
 	_vida = 0.0f;
 	_vidaMax = vidaMax;
-	_max_hp_value = _max_hp_value;
-	_hp_value = _max_hp_value;
-	size = size;
+	_max_hp_value = max_hp_value;
+	_hp_value = max_hp_value;
+	size = siz;
 }
 
 SolidoRigido::~SolidoRigido()

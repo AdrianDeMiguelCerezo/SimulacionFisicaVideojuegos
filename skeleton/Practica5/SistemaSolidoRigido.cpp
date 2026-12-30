@@ -6,7 +6,7 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 	_scene = scene;
 
 	_generando = true;
-	_frecuencia = 5.0f;
+	_frecuencia = 3.0f;
 	_tiempoDesdeUltimo = 0.0f;
 	_densidad = 1.0f;
 
@@ -14,9 +14,9 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 	_tiempoDesdeUltimo_small = 0.0f;
 	_densidad_small = 0.5f;
 
-	_frecuencia_big = 15.0f;
+	_frecuencia_big = 11.0f;
 	_tiempoDesdeUltimo_big = 0.0f;
-	_densidad_big = 2.0f;
+	_densidad_big = 1.2f;
 
 	_gravedadActiva = true;
 	_vientoActivo = true;
@@ -59,7 +59,7 @@ void SistemaSolidoRigido::update(float t)
 
 	for (auto it = _solidos.begin(); it != _solidos.end();) {
 		(*it)->actualizarVida(t);
-		if ((*it)->debeMorir() || (*it)->getPosicion().y < -50.0f) {
+		if ((*it)->debeMorir()) {
 			_registro.deleteSolidoRegistry(*it);
 			delete *it;
 			it = _solidos.erase(it);
@@ -141,7 +141,7 @@ void SistemaSolidoRigido::generadorBig()
 	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng));
 	Vector4 color(1.0f, 1.0f, 0.0f, 1.0f);
 
-	SolidoRigido* nuevo = crearCapsulaDinamica(_physics, _scene, PxTransform(pos), 20.0f,30.0f, _densidad_big, color);
+	SolidoRigido* nuevo = crearCapsulaDinamica(_physics, _scene, PxTransform(pos), 10.0f,20.0f, _densidad_big, color);
 	nuevo->comprobarDinamico()->setLinearVelocity(Vector3(0, 0, 0));
 	nuevo->bloquearTraslacionParaJuego();
 
@@ -154,15 +154,34 @@ SolidoRigido* SistemaSolidoRigido::crearCajaDinamica(PxPhysics* physics, PxScene
 	PxRigidDynamic* actor = physics->createRigidDynamic(pose);
 	PxShape* forma = CreateShape(PxBoxGeometry(mitades));
 	actor->attachShape(*forma);
+	forma->release();
+	PxShape* formaCol = CreateShape(PxBoxGeometry(mitades));
+
+	formaCol->setFlag(
+		physx::PxShapeFlag::eSIMULATION_SHAPE,
+		false
+	);
+	formaCol->setFlag(
+		physx::PxShapeFlag::eTRIGGER_SHAPE,
+		true
+	);
+	actor->attachShape(*formaCol);
+	formaCol->release();
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
+	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
 	scene->addActor(*actor);
 
-	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD,true);
+	
+
+	
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
-	return new SolidoRigido(actor, ri, "caja", vidaMax);
+
+	SolidoRigido* sr = new SolidoRigido(actor, ri, "caja", vidaMax,6);
+	actor->userData = sr;
+	return sr;
 }
 
 SolidoRigido* SistemaSolidoRigido::crearCajaEstatica(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, Vector4 color)
@@ -197,15 +216,33 @@ SolidoRigido* SistemaSolidoRigido::crearEsferaDinamica(PxPhysics* physics, PxSce
 	PxRigidDynamic* actor = physics->createRigidDynamic(pose);
 	PxShape* forma = CreateShape(PxSphereGeometry(radius));
 	actor->attachShape(*forma);
+	forma->release();
+	PxShape* formaCol = CreateShape(PxSphereGeometry(radius));
+
+	formaCol->setFlag(
+		physx::PxShapeFlag::eSIMULATION_SHAPE,
+		false
+	);
+	formaCol->setFlag(
+		physx::PxShapeFlag::eTRIGGER_SHAPE,
+		true
+	);
+	actor->attachShape(*formaCol);
+	formaCol->release();
+
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
+	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
 	scene->addActor(*actor);
 
-	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
+	
+
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
-	return new SolidoRigido(actor, ri, "esfera",-1,3, SolidoRigido::SIZE::SMALL);
+	SolidoRigido* sr= new SolidoRigido(actor, ri, "esfera", -1, 3, SolidoRigido::SIZE::SMALL);
+	actor->userData = sr;
+	return sr;
 }
 
 SolidoRigido* SistemaSolidoRigido::crearCapsulaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, float radius,float half_height, float densidad, Vector4 color)
@@ -224,13 +261,32 @@ SolidoRigido* SistemaSolidoRigido::crearCapsulaDinamica(PxPhysics* physics, PxSc
 	PxRigidDynamic* actor = physics->createRigidDynamic(trans);
 	PxShape* forma = CreateShape(PxCapsuleGeometry(radius,half_height));
 	actor->attachShape(*forma);
+	forma->release();
+
+	PxShape* formaCol= CreateShape(PxCapsuleGeometry(radius, half_height));
+
+	formaCol->setFlag(
+		physx::PxShapeFlag::eSIMULATION_SHAPE,
+		false
+	);
+	formaCol->setFlag(
+		physx::PxShapeFlag::eTRIGGER_SHAPE,
+		true
+	);
+	actor->attachShape(*formaCol);
+	formaCol->release();
+
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
+	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
 	scene->addActor(*actor);
 
-	actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
+	
+
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
-	return new SolidoRigido(actor, ri, "capsula", -1, 10,SolidoRigido::SIZE::BIG);
+	SolidoRigido* sr= new SolidoRigido(actor, ri, "capsula", -1, 10, SolidoRigido::SIZE::BIG);
+	actor->userData = sr;
+	return sr;
 }

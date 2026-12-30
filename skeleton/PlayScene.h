@@ -19,8 +19,6 @@ public:
 	void shootProjectile(float x, float y) override;
 
 	void passPhysics(PxPhysics* _phys, PxScene* _sc) override;
-
-	void checkCollisions();
 private:
 	const float distFromCam = 50.0f;
 	bool phys_passed = false;

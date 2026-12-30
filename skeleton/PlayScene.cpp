@@ -14,7 +14,11 @@ void PlayScene::init()
 	part_syst_1 = new ParticleSystem();
 	part_syst_2 = new ParticleSystem();
 	ocean = new ParticleSystem();
-	col_handler = new CollisionHandler();
+
+	_scene->setSimulationEventCallback(nullptr);
+	col_handler = new CollisionHandler(projectiles);
+	_scene->setSimulationEventCallback(col_handler);
+	
 
 	Camera* mCam = GetCamera();
 	mCam->setTransform(physx::PxVec3(0, 0, 0), physx::PxVec3(10, 0, 0));
@@ -40,7 +44,6 @@ void PlayScene::init()
 	Particle* floating_block = new Particle(ocean, Vector3D(400.0f, -80.0f, 100.0f), Vector3D(0, 0, 0), 20, 0.8, false, physx::PxBoxGeometry(30.0f, 30.0f, 30.0f), Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	ocean->addParticle(floating_block);
 	ocean->addForcesToParticle(floating_block);
-
 	
 }
 
@@ -56,11 +59,14 @@ void PlayScene::cleanup()
 
 void PlayScene::update(double dt)
 {
+
 	if (projectiles)projectiles->integrateSystem(dt);
-	if (part_syst_1)part_syst_1->integrateSystem(dt);
-	if(_sistema)_sistema->update(dt);
+	if (part_syst_1)part_syst_1->integrateSystem(dt);	
 	if (part_syst_2)part_syst_2->integrateSystem(dt);
 	if (ocean)ocean->integrateSystem(dt);
+	if (_sistema)_sistema->update(dt);
+
+	
 }
 
 void PlayScene::shootProjectile(float x, float y)
@@ -79,22 +85,8 @@ void PlayScene::passPhysics(PxPhysics* _phys, PxScene* _sc)
 		_sistema = new SistemaSolidoRigido(_physics, _scene);
 		_suelo = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(0.0f, -30.0f, 0.0f)), Vector3(500.0f, 0.5f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
 		_techo = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(0.0f, 30.0f, 0.0f)), Vector3(500.0f, 0.5f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
+		
 		phys_passed = true;
-	}
-}
-
-void PlayScene::checkCollisions()
-{
-	std::vector<SolidoRigido*> _solidos = _sistema->getSolidos();
-	std::vector<Particle*> _proj = projectiles->getProjectiles();
-
-	const int size = _solidos.size();
-	
-	physx::PxTriggerPair* pairs;
-	for (auto it : _proj) {
-		int i = 0;
-		for (auto sol : _solidos) {
-		}
 	}
 }
 	

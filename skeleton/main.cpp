@@ -111,7 +111,7 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<Scene0>("Escena0");
 	SceneManager::instance().registerScene<PlayScene>("EscenaJuego");
 
-	
+	SceneManager::instance().passPhys(gPhysics, gScene);
 	
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaJuego");
@@ -151,7 +151,6 @@ void stepPhysics(bool interactive, double t)
 		gPhysicsTimeAccumulator -= gFixedTimestep;
 	}
 	SceneManager::instance().update(t);
-	SceneManager::instance().getCurrentScene()->passPhysics(gPhysics, gScene);
 }
 
 

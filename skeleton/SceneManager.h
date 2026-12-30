@@ -41,6 +41,8 @@ public:
 
     void handleMouseCallback(int x, int y);
 
+    void passPhys(PxPhysics* phys, PxScene* sc) { physics = phys;scene = sc; }
+
 private:
     SceneManager() = default;
 
@@ -51,6 +53,9 @@ private:
     // Nombre de la escena pendiente de cargar y flag para indicar cambio.
     std::string m_pendingSceneName;
     bool m_hasPendingChange{ false };
+
+    PxPhysics* physics = nullptr;
+    PxScene* scene = nullptr;
 
     // Aplica el cambio pendiente (limpia la escena actual y crea la nueva).
     void applyPendingSceneChange();

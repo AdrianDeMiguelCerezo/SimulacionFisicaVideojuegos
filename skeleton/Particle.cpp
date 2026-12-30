@@ -14,11 +14,24 @@ Particle::Particle(ParticleSystem* ps,Vector3D pos, Vector3D vel_r,float mass,fl
 
 		actor = physics->createRigidDynamic(pose);
 		physx::PxShape* forma = CreateShape(physx::PxSphereGeometry(2.0f));
+
+		forma->setFlag(
+			physx::PxShapeFlag::eSIMULATION_SHAPE,
+			false
+		);
+		forma->setFlag(
+			physx::PxShapeFlag::eTRIGGER_SHAPE,
+			true
+		);
 		actor->attachShape(*forma);
 		actor->setActorFlag(physx::PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
 		scene->addActor(*actor);
 
 		actor->setRigidBodyFlag(physx::PxRigidBodyFlag::eENABLE_CCD, true);
+
+		actor->userData = this;
+
+		
 	}
 	else {
 		mass_s = mass_r;
@@ -30,6 +43,11 @@ Particle::~Particle() {
 	if (renderItem) {
 		renderItem->release();
 		renderItem = nullptr;
+	}
+	if (actor) {
+		actor->getScene()->removeActor(*actor);
+		actor->release();
+		actor = nullptr;
 	}
 }
 
