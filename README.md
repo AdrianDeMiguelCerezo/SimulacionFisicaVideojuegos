@@ -151,3 +151,9 @@ Asegúrate de no modificar la carpeta skeleton/packages/. El archivo .gitignore 
 
 **Ubicación:** Despacho 2.225, Segunda planta.  Facultad de Físicas.
 
+
+## Manual del juego proyecto final
+
+**Descripcion:** Este juego es tipo arcade de disparos en el que debes disparar a los enemigos que vienen hacia ti para evitar que lleguen a ti.
+
+**Controles** Se usa el raton para disparar. Haz click en el raton y saldrán las balas desde la posición de tu ratón. La tecla Escape se usa para salir.

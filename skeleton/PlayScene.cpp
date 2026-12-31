@@ -51,6 +51,8 @@ void PlayScene::cleanup()
 {
 	delete _sistema; _sistema = nullptr;
 	delete _suelo; _suelo = nullptr;
+	delete _techo;_techo = nullptr;
+	delete _pared;_pared = nullptr;
 	if (projectiles)delete projectiles;
 	if (part_syst_1)delete part_syst_1;
 	if (part_syst_2)delete part_syst_2;
@@ -66,7 +68,14 @@ void PlayScene::update(double dt)
 	if (ocean)ocean->integrateSystem(dt);
 	if (_sistema)_sistema->update(dt);
 
-	
+	for (SolidoRigido* sr : _sistema->getSolidos()) {
+
+		if (sr->getPosicion().x < -30.0f) {
+			std::cout << sr->getPosicion().x << " " << sr->getPosicion().y << " " << sr->getPosicion().z << std::endl;
+			game_over = true;
+			break;
+		}
+	}
 }
 
 void PlayScene::shootProjectile(float x, float y)
@@ -85,7 +94,7 @@ void PlayScene::passPhysics(PxPhysics* _phys, PxScene* _sc)
 		_sistema = new SistemaSolidoRigido(_physics, _scene);
 		_suelo = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(0.0f, -30.0f, 0.0f)), Vector3(500.0f, 0.5f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
 		_techo = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(0.0f, 30.0f, 0.0f)), Vector3(500.0f, 0.5f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
-		
+		_pared = SistemaSolidoRigido::crearCajaEstatica(_physics, _scene, PxTransform(Vector3(500.0f, 30.0f, 0.0f)), Vector3(10.0f, 100.0f, 50.0f), Vector4(0.2f, 0.8f, 0.2f, 1.0f));
 		phys_passed = true;
 	}
 }

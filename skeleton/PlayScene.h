@@ -28,6 +28,7 @@ private:
 	SistemaSolidoRigido* _sistema;
 	SolidoRigido* _suelo;
 	SolidoRigido* _techo;
+	SolidoRigido* _pared;
 
 	ParticleGenerator* mist = nullptr;
 	ParticleGenerator* waterfall = nullptr;

@@ -151,6 +151,10 @@ void stepPhysics(bool interactive, double t)
 		gPhysicsTimeAccumulator -= gFixedTimestep;
 	}
 	SceneManager::instance().update(t);
+	if (SceneManager::instance().getCurrentScene()->getGameOver()) {
+		std::cout << "Game Over!" << std::endl;
+		exit(0);
+	}
 }
 
 
@@ -223,14 +227,14 @@ void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
 int main(int, const char*const*)
 {
 #ifndef OFFLINE_EXECUTION 
-	extern void renderLoop();
-	renderLoop();
+		extern void renderLoop();
+		renderLoop();
 #else
-	static const PxU32 frameCount = 100;
-	initPhysics(false);
-	for(PxU32 i=0; i<frameCount; i++)
-		stepPhysics(false);
-	cleanupPhysics(false);
+		static const PxU32 frameCount = 100;
+		initPhysics(false);
+		for (PxU32 i = 0; i < frameCount; i++)
+			stepPhysics(false);
+		cleanupPhysics(false);
 #endif
 
 	return 0;

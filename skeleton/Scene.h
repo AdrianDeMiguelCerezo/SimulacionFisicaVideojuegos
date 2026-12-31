@@ -44,6 +44,8 @@ public:
 
     virtual void passPhysics(PxPhysics* _phys, PxScene* _sc) {};
 
+    bool getGameOver() { return game_over; }
+
 protected:
     // Nombre de la escena (útil para identificarla en menús o logs).
     std::string m_name;
@@ -71,5 +73,7 @@ protected:
     SpringForceGenerator* spring2 = nullptr;
     AnchoredSpringFG* anch_spring = nullptr;
     BuoyancyForceGenerator* buo = nullptr;
+
+    bool game_over = false;
 
 };
